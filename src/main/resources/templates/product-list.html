@@ -1,0 +1,99 @@
+<!-- src/main/resources/templates/product-list.html -->
+<div th:fragment="content">
+
+    <!-- 商品一覧メインコンテンツ -->
+    <div class="main-content">
+
+        <!-- 新規登録フォーム（読み取り専用） -->
+        <div class="form-section">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>商品名</label>
+                    <input type="text" id="itemName" placeholder="商品名" readonly>
+                </div>
+                <div class="form-group">
+                    <label>単価</label>
+                    <input type="text" id="unitPrice" placeholder="単価" readonly>
+                </div>
+                <div class="form-group">
+                    <label>説明</label>
+                    <input type="text" id="description" placeholder="説明" readonly>
+                </div>
+                <div class="form-group">
+                    <label style="visibility: hidden;">ボタン</label>
+                    <button class="add-btn" onclick="showAddForm()">追加</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 商品一覧テーブル -->
+        <div class="table-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>商品名</th>
+                        <th>単価</th>
+                        <th>説明</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="productList"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        // 商品一覧読み込み
+        function loadProducts() {
+            fetch('/api/inventory/products')
+                .then(response => response.json())
+                .then(products => {
+                    const tbody = document.getElementById('productList');
+                    tbody.innerHTML = '';
+                    products.forEach(product => {
+                        const row = `
+                            <tr>
+                                <td>${product.productId}</td>
+                                <td>${product.productName}</td>
+                                <td>¥${product.price.toLocaleString()}</td>
+                                <td>${product.description || ''}</td>
+                                <td>
+                                    <button class="action-btn edit-btn" onclick="showEditForm(${product.productId})">編集</button>
+                                    <button class="action-btn delete-btn" onclick="deleteProduct(${product.productId})">削除</button>
+                                </td>
+                            </tr>
+                        `;
+                        tbody.innerHTML += row;
+                    });
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        function showAddForm() {
+            alert('追加フォームは今後実装予定です');
+        }
+
+        function showEditForm(id) {
+            alert('編集フォームは今後実装予定です（ID: ' + id + '）');
+        }
+
+        function deleteProduct(id) {
+            if (confirm('本当に削除しますか?')) {
+                fetch(`/api/inventory/products/${id}`, { method: 'DELETE' })
+                .then(response => {
+                    if (!response.ok) throw new Error('削除に失敗しました');
+                    alert('削除しました');
+                    loadProducts();
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('削除に失敗しました');
+                });
+            }
+        }
+
+        window.onload = loadProducts;
+    </script>
+</div>
