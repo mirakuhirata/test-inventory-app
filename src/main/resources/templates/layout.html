@@ -1,0 +1,22 @@
+<!-- layout.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>商品管理システム</title>
+    <link rel="stylesheet" th:href="@{/styles/globals.css}">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <!-- コンテナ -->
+    <div class="container">
+        <!-- サイドバー -->
+        <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+        <!-- ページごとのメインコンテンツ -->
+        <main class="main-content" th:replace="~{__${page}__}"></main>
+    </div>
+</body>
+</html>
