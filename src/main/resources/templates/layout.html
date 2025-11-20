@@ -1,22 +1,28 @@
-<!-- layout.html -->
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <title>商品管理システム</title>
-    <link rel="stylesheet" th:href="@{/styles/globals.css}">
+  <meta charset="UTF-8" />
+  <title>商品管理システム</title>
+
+  <!-- 共通CSS -->
+  <link rel="stylesheet" th:href="@{/styles/globals.css}" />
+
+  <!-- 画面固有CSS：page 文字列に 'sales-import' を含んでいたら読み込む -->
+  <link rel="stylesheet"
+        th:if="${#strings.contains(page, 'sales-import')}"
+        th:href="@{/styles/sales-import.css}" />
 </head>
 <body>
-    <!-- ヘッダー -->
-    <div th:replace="~{fragments/header :: header}"></div>
+  <!-- ヘッダー -->
+  <div th:replace="~{fragments/header :: header}"></div>
 
-    <!-- コンテナ -->
-    <div class="container">
-        <!-- サイドバー -->
-        <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+  <!-- レイアウト -->
+  <div class="container">
+    <!-- サイドバー -->
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
-        <!-- ページごとのメインコンテンツ -->
-        <main class="main-content" th:replace="~{__${page}__}"></main>
-    </div>
+    <!-- ここに各ページのフラグメントを差し込む -->
+    <main class="main-content" th:replace="~{__${page}__}"></main>
+  </div>
 </body>
 </html>

@@ -1,0 +1,97 @@
+/* ================================
+   全体レイアウト
+================================ */
+.wf-root {
+    padding: 20px 40px;
+}
+
+.wf-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* 2カラム配置 */
+.wf-row {
+    display: flex;
+    gap: 40px;
+}
+
+/* パネル（白い枠） */
+.wf-panel {
+    width: 420px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* パネル見出し */
+.wf-head {
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+
+/* ================================
+   オレンジのファイル選択バー
+================================ */
+.wf-choose {
+    display: flex;
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.wf-choose__label {
+    flex: 0 0 150px;
+    background: #f0a460; /* 明るいオレンジ */
+    color: #000;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.wf-choose__name {
+    flex: 1;
+    background: #e6e6e6;
+    padding: 10px;
+    color: #000;
+}
+
+
+/* ================================
+   登録ボタン
+================================ */
+.wf-btn {
+    width: 150px;
+    padding: 10px;
+    margin-top: 10px;
+    background: #4a8bd4;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.wf-btn:disabled {
+    background: #9bb9d6;
+    cursor: not-allowed;
+}
+
+
+/* ================================
+   結果メッセージ
+================================ */
+.wf-msg {
+    margin-top: 15px;
+    padding: 10px;
+    background: #f7f7f7;
+    border-left: 4px solid #4a8bd4;
+    border-radius: 4px;
+    font-size: 14px;
+}

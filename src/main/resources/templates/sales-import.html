@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<body>
+<div th:fragment="content">
+
+    <div class="wf-root">
+        <h1 class="wf-title">売上一括登録</h1>
+
+        <div class="wf-row">
+
+            <!-- 左：同期でファイル取込（実質は fetch で送信） -->
+            <section class="wf-panel">
+                <div class="wf-head">同期でファイル取込</div>
+
+                <form id="syncForm"
+                      th:action="@{/api/inventory/import-sales(mode='sync')}"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    <!-- オレンジのバー全体を label にして、file と関連付け -->
+                    <label class="wf-choose" for="csvFile">
+                        <span class="wf-choose__label">ファイルを選択</span>
+                        <span id="fileName" class="wf-choose__name">未選択</span>
+                    </label>
+
+                    <!-- 実際の file input（画面からは隠す） -->
+                    <input id="csvFile"
+                           type="file"
+                           name="file"
+                           accept=".csv"
+                           style="display:none;">
+
+                    <!-- 登録ボタン -->
+                    <button id="btnRegister" type="submit" class="wf-btn" disabled>登録</button>
+
+                    <!-- 結果メッセージ -->
+                    <div id="resultMessage" class="wf-msg" style="display:none;"></div>
+                </form>
+            </section>
+
+            <!-- 右：非同期ダミー -->
+            <section class="wf-panel">
+                <div class="wf-head">非同期でファイル取込</div>
+                <p>今回は未実装です。</p>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- ★ここから、フラグメントの中に置くスクリプト -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form   = document.getElementById("syncForm");
+            const file   = document.getElementById("csvFile");
+            const nameEl = document.getElementById("fileName");
+            const btn    = document.getElementById("btnRegister");
+            const msg    = document.getElementById("resultMessage");
+
+            if (!form || !file || !nameEl || !btn || !msg) {
+                return; // 要素取れなかったら何もしない（安全弁）
+            }
+
+            // ファイルを選んだとき：名前表示 + ボタン有効化
+            file.addEventListener("change", function () {
+                if (file.files && file.files.length > 0) {
+                    nameEl.textContent = file.files[0].name;
+                    btn.disabled = false;
+                } else {
+                    nameEl.textContent = "未選択";
+                    btn.disabled = true;
+                }
+            });
+
+            // フォーム送信を奪って fetch でアップロード
+            form.addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                if (!file.files || file.files.length === 0) {
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append("file", file.files[0]);
+
+                btn.disabled = true;
+                msg.style.display = "none";
+
+                try {
+                    const res = await fetch(form.action, {
+                        method: "POST",
+                        body: formData
+                    });
+
+                    // API は {"inserted": 2, "errors": []} 形式の想定
+                    const json = await res.json();
+                    const inserted   = json.inserted ?? 0;
+                    const errorCount = Array.isArray(json.errors) ? json.errors.length : 0;
+
+                    if (errorCount > 0) {
+                        msg.textContent =
+                          `インポート失敗（エラー ${errorCount} 件。ファイル内容を確認してください）`;
+                    } else {
+                        msg.textContent = `登録済み（${inserted} 件）`;
+                    }
+
+                    msg.style.display = "block";
+                } catch (error) {
+                    console.error(error);
+                    msg.textContent = "エラーが発生しました。";
+                    msg.style.display = "block";
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        });
+    </script>
+
+</div>
+</body>
+</html>
