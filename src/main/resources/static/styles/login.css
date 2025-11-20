@@ -1,0 +1,67 @@
+/*ログイン画面のCSSです。*/
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F5F5F5;
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+.login-box {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 300px;
+}
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.login-box input[type="text"],
+.login-box input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.login-box input[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.login-box input[type="submit"]:hover {
+    background-color: #45A049;
+}
+.register-link {
+    text-align: center;
+    margin-top: 15px;
+}
+.register-btn {
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.register-btn:hover {
+    background-color: #1976D2;
+}
+.message {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+}
+.message.error {
+    color: red;
+}
+.message.success {
+    color: green;
+}
